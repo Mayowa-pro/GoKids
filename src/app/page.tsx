@@ -6,6 +6,7 @@ import { EventTile, tileColour } from "@/components/EventTile";
 import { listEvents, type PublicEvent } from "@/db/queries";
 import { LIVE_REGIONS, SITE } from "@/lib/site";
 import { formatDayShort, formatRun, formatTime, isMultiDay, londonDateKey } from "@/lib/time";
+import { Snow } from "@/components/Christmas";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -108,6 +109,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c") }} />
       <section className="relative overflow-hidden rounded-b-[32px] bg-hero text-hero-ink">
+        <Snow />
         <div aria-hidden="true" className="absolute -right-16 -top-16 size-56 rounded-full bg-coral" />
         <div aria-hidden="true" className="absolute bottom-10 left-[46%] size-12 rounded-full bg-yolk max-lg:hidden" />
         <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">

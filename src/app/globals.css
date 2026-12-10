@@ -105,3 +105,35 @@ h1, h2, h3 { text-wrap: balance; }
 /* Text pages (About, Contact, Privacy) */
 .prose-page a { color: var(--cobalt); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .prose-page ul { list-style: disc; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; }
+
+/* Christmas decorations (src/components/Christmas.tsx). Switched on and off with SITE.christmas. */
+.xmas-bulb::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 1px;
+  width: 6px;
+  height: 4px;
+  border-radius: 1px;
+  background: #2e7d4f;
+}
+.xmas-bulb {
+  box-shadow: 0 0 6px 1px currentColor;
+  animation: xmas-twinkle 2s ease-in-out infinite alternate;
+}
+.xmas-flake {
+  animation: xmas-fall linear infinite;
+}
+@keyframes xmas-twinkle {
+  from { opacity: 1; }
+  to { opacity: 0.55; }
+}
+@keyframes xmas-fall {
+  from { transform: translate(0, 0); }
+  50% { transform: translate(12px, 300px) rotate(90deg); }
+  to { transform: translate(0, 640px) rotate(180deg); opacity: 0.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb, .xmas-flake { animation: none; }
+  .xmas-flake { top: auto; }
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import Link from "next/link";
 import { CookieBanner, CookieSettingsButton } from "@/components/CookieBanner";
+import { FairyLights, SantaHat } from "@/components/Christmas";
 import { LIVE_REGIONS, SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -60,7 +61,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="sticky top-0 z-[1000] bg-surface">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
             <Link href="/" aria-label={SITE.name} className="flex items-end gap-2 font-display font-bold">
-              <Logo />
+              <span className="relative">
+                <Logo />
+                <SantaHat />
+              </span>
               {/* Three lines, with "Outings" level with the bottom of the rainbow. */}
               <span className="flex flex-col pb-0.5 leading-none">
                 <span className="text-[13.5px] leading-none text-cobalt">My</span>
@@ -77,6 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </Link>
             </nav>
           </div>
+          <FairyLights />
         </header>
         <main id="main" className="flex-1">{children}</main>
         <footer className="border-t border-line bg-surface">
