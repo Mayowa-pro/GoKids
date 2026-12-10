@@ -11,6 +11,7 @@ import { findNextDay, listComingUp, listEvents } from "@/db/queries";
 import { dateWindow, parseFilters, toSearch, type EventFilters } from "@/lib/filters";
 import { LIVE_REGIONS, getRegion, type Region } from "@/lib/site";
 import { addDays, formatTime, londonDateKey, londonMidnight } from "@/lib/time";
+import { Snow } from "@/components/Christmas";
 
 export function generateStaticParams() {
   return LIVE_REGIONS.map((r) => ({ region: r.slug }));
@@ -49,6 +50,7 @@ function headingFor(f: EventFilters, todayKey: string) {
 function Hero({ region, children }: { region: Region; children?: React.ReactNode }) {
   return (
     <section className="relative overflow-hidden rounded-b-[32px] bg-hero text-hero-ink">
+      <Snow />
       <div aria-hidden="true" className="absolute -right-12 -top-12 size-44 rounded-full bg-coral" />
       <div aria-hidden="true" className="absolute right-24 top-20 size-10 rounded-full bg-yolk max-sm:right-20" />
       <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-7 pt-6">

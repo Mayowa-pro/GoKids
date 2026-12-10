@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import Link from "next/link";
 import { CookieBanner, CookieSettingsButton } from "@/components/CookieBanner";
+import { FairyLights, SantaHat } from "@/components/Christmas";
 import { LIVE_REGIONS, SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -37,11 +38,12 @@ function Logo() {
     ["#5B9BFF", 21.05],
   ] as const;
   return (
-    <svg width="100" height="54" viewBox="2 10 96 52" aria-hidden="true">
+    <svg width="100" height="54" viewBox="2 10 96 52" overflow="visible" aria-hidden="true">
       {stripes.map(([c, r]) => (
         <path key={c} d={`M${50 - r} 58 A${r} ${r} 0 0 1 ${50 + r} 58`} fill="none" stroke={c} strokeWidth="7.13" />
       ))}
       <path transform="translate(50,54) scale(0.667)" d="M0 12 C-14 3 -15 -7 -10 -11 C-6 -14 -1 -12 0 -7 C1 -12 6 -14 10 -11 C15 -7 14 3 0 12Z" fill="#FF6B6B" />
+      <SantaHat />
     </svg>
   );
 }
@@ -77,6 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </Link>
             </nav>
           </div>
+          <FairyLights />
         </header>
         <main id="main" className="flex-1">{children}</main>
         <footer className="border-t border-line bg-surface">
