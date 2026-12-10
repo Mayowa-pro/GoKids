@@ -33,3 +33,5 @@ Each file is a list of events in this shape:
 - Only repeat an event when it happens on separate, non-consecutive days.
 
 Allowed `category` values and `area` slugs are in `src/lib/site.ts`. Paid events add `"priceText": "£5 per child"` (the child price) and, when the page says, `"adultPrice"`: `"Free"`, `"£4"` or a short phrase like `"One adult free"` (40 characters max). Leave `adultPrice` out if the page doesn't say; free events count as free for adults automatically.
+
+**Events with only a start time** (Mayowa's choice, 10 Dec 2026): still add them. Set `end` one hour after `start` as a placeholder (the site needs one for its calendar file and to know when an event is over), and put the truth in `timesNote`, for example `"Starts 10am; finish time not given"`. The site shows `timesNote` instead of the start-to-end times.
