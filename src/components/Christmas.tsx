@@ -33,17 +33,17 @@ export function FairyLights() {
  */
 export function SantaHat() {
   if (!SITE.christmas) return null;
-  // Point on the outside edge of the red stripe (centre 50,58, outer edge radius 46), 122 degrees round from the right.
-  const angle = 122;
+  // Point on the outside edge of the red stripe (centre 50,58, outer edge radius 46), 124 degrees round from the right.
+  const angle = 124;
   const r = 46;
   const x = 50 + r * Math.cos((angle * Math.PI) / 180);
   const y = 58 - r * Math.sin((angle * Math.PI) / 180);
   return (
     <g transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${90 - angle})`}>
-      <path d="M-10 -1 C-9 -11 -3 -19 6 -20 C12 -20.5 16 -17 17 -12 C13.5 -14.5 9.5 -14 8 -11 C6.8 -8 8.5 -4 10 -1 Z" fill="#E03131" />
+      <path d="M-10 -1 C-9 -10 -3 -16.5 6 -17 C12 -17.5 15.5 -14.5 16.5 -10 C13 -12.5 9.5 -12 8 -9.5 C6.8 -7 8.5 -4 10 -1 Z" fill="#E03131" />
       <path d="M-13 1.35 A46.5 46.5 0 0 1 13 1.35" fill="none" stroke="#D9D2F2" strokeWidth="6.2" strokeLinecap="round" />
       <path d="M-13 1.35 A46.5 46.5 0 0 1 13 1.35" fill="none" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />
-      <circle cx="17" cy="-11.5" r="3.4" fill="#FFFFFF" stroke="#D9D2F2" strokeWidth="0.6" />
+      <circle cx="16.5" cy="-9.5" r="3.2" fill="#FFFFFF" stroke="#D9D2F2" strokeWidth="0.6" />
     </g>
   );
 }
