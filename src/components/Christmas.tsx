@@ -27,15 +27,24 @@ export function FairyLights() {
   );
 }
 
-/** A small red Santa hat that sits on the top-left of the rainbow. */
+/**
+ * A Santa hat drawn inside the rainbow logo, sitting on the outer red stripe on the upper left.
+ * The white brim curves to follow the rainbow, so it sits snugly on it.
+ */
 export function SantaHat() {
   if (!SITE.christmas) return null;
+  // Point on the outside edge of the red stripe (centre 50,58, outer edge radius 46), 122 degrees round from the right.
+  const angle = 122;
+  const r = 46;
+  const x = 50 + r * Math.cos((angle * Math.PI) / 180);
+  const y = 58 - r * Math.sin((angle * Math.PI) / 180);
   return (
-    <svg aria-hidden="true" width="30" height="28" viewBox="0 0 30 28" className="pointer-events-none absolute -left-1 -top-3 -rotate-[18deg]">
-      <path d="M4 22 C6 10 13 3 21 4 C26 5 27 10 26 14 C23 10 19 9 17 12 C16 15 22 18 24 22 Z" fill="#E03131" />
-      <rect x="2" y="20" width="24" height="6" rx="3" fill="#FFFFFF" stroke="#E7E2F7" strokeWidth="0.8" />
-      <circle cx="26" cy="15" r="3.6" fill="#FFFFFF" stroke="#E7E2F7" strokeWidth="0.8" />
-    </svg>
+    <g transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${90 - angle})`}>
+      <path d="M-10 -1 C-9 -11 -3 -19 6 -20 C12 -20.5 16 -17 17 -12 C13.5 -14.5 9.5 -14 8 -11 C6.8 -8 8.5 -4 10 -1 Z" fill="#E03131" />
+      <path d="M-13 1.35 A46.5 46.5 0 0 1 13 1.35" fill="none" stroke="#D9D2F2" strokeWidth="6.2" strokeLinecap="round" />
+      <path d="M-13 1.35 A46.5 46.5 0 0 1 13 1.35" fill="none" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="17" cy="-11.5" r="3.4" fill="#FFFFFF" stroke="#D9D2F2" strokeWidth="0.6" />
+    </g>
   );
 }
 

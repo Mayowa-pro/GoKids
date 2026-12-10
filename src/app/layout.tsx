@@ -38,11 +38,12 @@ function Logo() {
     ["#5B9BFF", 21.05],
   ] as const;
   return (
-    <svg width="100" height="54" viewBox="2 10 96 52" aria-hidden="true">
+    <svg width="100" height="54" viewBox="2 10 96 52" overflow="visible" aria-hidden="true">
       {stripes.map(([c, r]) => (
         <path key={c} d={`M${50 - r} 58 A${r} ${r} 0 0 1 ${50 + r} 58`} fill="none" stroke={c} strokeWidth="7.13" />
       ))}
       <path transform="translate(50,54) scale(0.667)" d="M0 12 C-14 3 -15 -7 -10 -11 C-6 -14 -1 -12 0 -7 C1 -12 6 -14 10 -11 C15 -7 14 3 0 12Z" fill="#FF6B6B" />
+      <SantaHat />
     </svg>
   );
 }
@@ -61,10 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="sticky top-0 z-[1000] bg-surface">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
             <Link href="/" aria-label={SITE.name} className="flex items-end gap-2 font-display font-bold">
-              <span className="relative">
-                <Logo />
-                <SantaHat />
-              </span>
+              <Logo />
               {/* Three lines, with "Outings" level with the bottom of the rainbow. */}
               <span className="flex flex-col pb-0.5 leading-none">
                 <span className="text-[13.5px] leading-none text-cobalt">My</span>
