@@ -10,3 +10,4 @@ This folder is the source of truth: edit an entry here to change the live listin
 - `family-hubs-half-term-2026.json`: the Family Hubs' October 2026 half-term programme (26 to 30 October).
 
 Each listing's web address is made from its title, venue and date (or weekday, for weekly sessions). On every deploy the site also removes listings that repeat another one (same event, same place, same day), and removes the sample events once real events are live.
+- `mac-regent-christmas-2026.json`: the 16 December 2026 events from the Mitchell Arts Centre and the Regent (pantos, workshops, film mornings, drop-ins). The scout found them on 10 December; Mayowa asked for them all to go live the same day.
