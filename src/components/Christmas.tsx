@@ -50,8 +50,8 @@ export function SantaHat() {
 
 // Fixed positions so the page looks the same every time (no random numbers).
 const FLAKES = [
-  [3, 0, 11, 18], [10, 4, 14, 10], [17, 1.5, 12, 14], [25, 6, 15, 9], [32, 2, 13, 20], [40, 7.5, 11, 11],
-  [48, 1, 14, 16], [55, 5, 12, 10], [62, 3, 15, 22], [70, 8, 13, 12], [77, 0.5, 11, 15], [85, 4.5, 14, 9], [93, 6.5, 12, 17],
+  [3, 0, 11, 30], [12, 4, 14, 20], [21, 1.5, 12, 26], [30, 6, 15, 18], [39, 2, 13, 34], [48, 7.5, 11, 22],
+  [57, 1, 14, 28], [66, 5, 12, 20], [75, 3, 15, 36], [84, 8, 13, 22], [92, 0.5, 11, 26],
 ] as const;
 
 /** Soft snowflakes drifting down inside a purple banner. Put it first inside a `relative overflow-hidden` section. */
@@ -62,7 +62,7 @@ export function Snow() {
       {FLAKES.map(([left, delay, dur, size], i) => (
         <span
           key={i}
-          className="xmas-flake absolute -top-6 block leading-none text-white/40"
+          className="xmas-flake absolute -top-10 block leading-none text-white/40"
           style={{ left: `${left}%`, fontSize: size, animationDelay: `-${delay}s`, animationDuration: `${dur}s` }}
         >
           ❄
