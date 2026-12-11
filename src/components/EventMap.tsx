@@ -7,10 +7,10 @@ import { useEffect } from "react";
 import type { PublicEvent } from "@/db/queries";
 import type { LatLng } from "@/lib/geo";
 
-const TILES =
-  process.env.NEXT_PUBLIC_MAP_TILES ?? "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-const ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+// OpenStreetMap's own free map pictures: no key, no account, no cost. Their rules ask for the credit line below.
+// (CARTO's map started needing a paid key in December 2026, which left the map blank.)
+const TILES = process.env.NEXT_PUBLIC_MAP_TILES ?? "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 function css(name: string, fallback: string) {
   if (typeof window === "undefined") return fallback;
