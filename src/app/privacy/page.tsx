@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           time. We don&apos;t receive or store it.
         </li>
         <li>
-          <strong>Maps.</strong> Map pictures are loaded from CARTO and OpenStreetMap, which see your IP address like any
+          <strong>Maps.</strong> Map pictures are loaded from OpenStreetMap, which sees your IP address like any
           website you visit.
         </li>
         <li>
